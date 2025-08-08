@@ -210,7 +210,7 @@ export class PhoneService {
       return cachedMockPhones;
     }
     
-    return mockPhones.map(phone => {
+    const result = mockPhones.map(phone => {
       const phonePrices = mockPrices.filter(p => p.phoneId === phone.id);
       const pricesWithRetailers = phonePrices.map(price => ({
         id: parseInt(price.id),

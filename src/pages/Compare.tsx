@@ -98,7 +98,7 @@ const Compare = () => {
               <div key={item.phone.id} className="text-center">
                 <div className="relative mb-4">
                   <img
-                    src={item.phone.images[0]}
+                    src={item.phone.images?.[0] || item.phone.image}
                     alt={`${item.phone.brand} ${item.phone.model}`}
                     className="w-32 h-40 object-cover rounded-lg mx-auto"
                   />

@@ -3,24 +3,17 @@ import { Link } from 'react-router-dom';
 import { Star, Heart, Plus, ShoppingCart } from 'lucide-react';
 import { formatIndianPrice } from '../lib/supabase';
 import { useApp } from '../context/AppContext';
+import { Phone } from '../types/types';
 
-interface PhoneWithPrices {
-  id: number;
-  brand: string;
-  model: string;
-  slug: string;
-  specifications: any;
-  images: string[];
-  launch_date: string;
-  india_availability: boolean;
-  launch_price_inr: number | null;
-  rating: number | null;
-  review_count: number | null;
-  created_at: string;
-  updated_at: string | null;
+interface PhoneWithPrices extends Phone {
   prices: any[];
   lowest_price: number;
   highest_discount: number;
+  launch_date?: string;
+  india_availability?: boolean;
+  launch_price_inr?: number | null;
+  created_at?: string;
+  updated_at?: string | null;
 }
 
 interface PhoneCardProps {
@@ -39,7 +32,7 @@ const PhoneCard: React.FC<PhoneCardProps> = ({ phone, showCompareButton = true }
   const lowestPrice = phone.lowest_price;
   const discount = phone.highest_discount;
   const retailerCount = phone.prices?.length || 0;
-  const phoneImage = phone.images?.[0] || '/placeholder-phone.jpg';
+  const phoneImage = phone.images?.[0] || phone.image || '/placeholder-phone.jpg';
   const phoneSpecs = phone.specifications || {};
 
   const isInCompare = state.compareList.some(item => item.phone.id === phone.id.toString());

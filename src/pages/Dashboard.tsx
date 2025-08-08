@@ -184,7 +184,7 @@ const Dashboard = () => {
                     <div key={item.phone.id} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
                       <div className="flex items-center space-x-4">
                         <img
-                          src={item.phone.image}
+                          src={item.phone.images?.[0] || item.phone.image}
                           alt={`${item.phone.brand} ${item.phone.model}`}
                           className="w-16 h-16 object-cover rounded"
                         />

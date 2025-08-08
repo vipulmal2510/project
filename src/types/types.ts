@@ -1,3 +1,29 @@
+export interface Phone {
+  id: string;
+  brand: string;
+  model: string;
+  slug?: string;
+  image: string;
+  images?: string[];
+  launchPrice: number;
+  specifications: {
+    display: string;
+    processor: string;
+    ram: string;
+    storage: string;
+    camera: string;
+    battery: string;
+    os: string;
+    colors?: string[];
+    [key: string]: any;
+  };
+  highlights: string[];
+  launchDate: string;
+  availability: boolean;
+  rating: number;
+  reviewCount: number;
+}
+
 export interface Retailer {
   id: string;
   name: string;

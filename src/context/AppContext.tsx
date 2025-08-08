@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useReducer, ReactNode } from 'react';
 import { PriceAlert } from '../lib/supabase';
-import { Phone } from '../lib/supabase';
+import { Phone } from '../types/types';
 
 export interface CompareItem {
   phone: Phone;

@@ -84,7 +84,7 @@ const PhoneDetail = () => {
         <div>
           <div className="bg-white rounded-lg p-8 shadow-sm border">
             <img
-              src={phone.images[0]}
+              src={phone.images?.[0] || phone.image}
               alt={`${phone.brand} ${phone.model}`}
               className="w-full max-w-md mx-auto h-96 object-cover rounded-lg"
             />
@@ -135,10 +135,10 @@ const PhoneDetail = () => {
               <div className="mb-6">
                 <h3 className="font-semibold mb-3">Key Highlights</h3>
                 <div className="grid grid-cols-2 gap-2">
-                  {phone.specifications.colors.slice(0, 4).map((color, index) => (
+                  {(phone.specifications.colors || phone.highlights || []).slice(0, 4).map((item, index) => (
                     <div key={index} className="flex items-center text-sm text-gray-700">
                       <div className="w-2 h-2 bg-saffron rounded-full mr-2"></div>
-                      {color}
+                      {item}
                     </div>
                   ))}
                 </div>
@@ -247,7 +247,7 @@ const PhoneDetail = () => {
                   </div>
                   <div className="flex justify-between">
                     <dt className="text-gray-600">Launch Price</dt>
-                    <dd className="font-medium">{formatPrice(phone.lowest_price)}</dd>
+                    <dd className="font-medium">{formatIndianPrice(phone.launch_price_inr || phone.lowest_price)}</dd>
                   </div>
                   <div className="flex justify-between">
                     <dt className="text-gray-600">Availability</dt>

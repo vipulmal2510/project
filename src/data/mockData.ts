@@ -1,4 +1,4 @@
-// Remove unused import to prevent circular dependencies
+import { Retailer, Deal, Review } from '../types/types';
 
 export const mockRetailers: Retailer[] = [
   { id: '1', name: 'Amazon.in', nameHindi: 'अमेज़न', logo: '🛒', url: 'https://amazon.in', isIndianRetailer: true, rating: 4.2 },
